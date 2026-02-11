@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bavly Waleed | Computer Vision Engineer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* THEME: "The Executive Suit" - Charcoal, Silver, and Electric Blue */
+            --bg-color: #121212; /* Deep Charcoal */
+            --card-bg: rgba(30, 30, 30, 0.7); /* Glassy Grey */
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0; /* Silver Grey */
+            --accent: #38bdf8; /* The Blue from your photo outline */
+            --border-color: rgba(255, 255, 255, 0.1);
+            --glow: 0 0 20px rgba(56, 189, 248, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; scroll-behavior: smooth; }
+        
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-primary); 
+            line-height: 1.6; 
+            background-image: radial-gradient(circle at 50% 0%, #1e2530 0%, #121212 70%); /* Subtle suit sheen */
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .animate-up { opacity: 0; animation: fadeUp 0.8s ease-out forwards; }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* --- NAVIGATION --- */
+        nav { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 1.5rem 3rem; 
+            background: rgba(18, 18, 18, 0.85); 
+            position: sticky; top: 0; z-index: 100; 
+            backdrop-filter: blur(12px); 
+            border-bottom: 1px solid var(--border-color); 
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.5px; }
+        .logo span { color: var(--accent); }
+        .nav-links a { 
+            color: var(--text-secondary); text-decoration: none; margin-left: 2.5rem; 
+            transition: 0.3s; font-weight: 500; font-size: 0.95rem; 
+        }
+        .nav-links a:hover { color: var(--accent); text-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
+
+        /* --- HERO SECTION --- */
+        header { 
+            padding: 8rem 2rem 6rem; 
+            max-width: 1300px; 
+            margin: 0 auto; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 5rem; 
+            flex-wrap: wrap-reverse; 
+        }
+        
+        .hero-content { flex: 1; min-width: 300px; text-align: left; }
+        
+        h1 { 
+            font-size: 4rem; margin-bottom: 1rem; line-height: 1.1; font-weight: 700; 
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent; /* Fallback */
+        }
+        
+        .role { font-size: 1.5rem; color: var(--accent); margin-bottom: 1.5rem; font-weight: 600; letter-spacing: 1px; }
+        .bio { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2.5rem; max-width: 600px; border-left: 3px solid var(--accent); padding-left: 1.5rem; }
+        
+        /* Buttons */
+        .cta-buttons { display: flex; gap: 1rem; margin-bottom: 2.5rem; }
+        .btn { 
+            padding: 0.9rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: 0.3s; text-align: center;
+            border: 1px solid transparent;
+        }
+        .btn-primary { 
+            background: var(--text-primary); color: #000; 
+        }
+        .btn-primary:hover { 
+            background: var(--accent); color: #fff; box-shadow: 0 0 20px rgba(56, 189, 248, 0.4); 
+        }
+        .btn-secondary { 
+            border-color: var(--text-secondary); color: var(--text-primary); 
+        }
+        .btn-secondary:hover { 
+            border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.05); 
+        }
+
+        .social-links a { color: var(--text-secondary); font-size: 1.6rem; margin-right: 25px; transition: 0.3s; }
+        .social-links a:hover { color: var(--accent); transform: translateY(-3px); }
+
+        /* Profile Image */
+        .hero-image-container { position: relative; }
+        .hero-image { 
+            width: 350px; 
+            /* Full picture - No cropping */
+            height: auto; 
+            border-radius: 20px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* --- SECTIONS --- */
+        .section-wrapper { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .section-title { font-size: 2.5rem; margin-bottom: 4rem; text-align: center; font-weight: 700; color: #fff; }
+        .section-title span { color: var(--accent); }
+
+        /* --- EXPERIENCE TIMELINE --- */
+        .timeline { position: relative; max-width: 900px; margin: 0 auto; }
+        .timeline::after { content: ''; position: absolute; width: 2px; background: linear-gradient(to bottom, var(--accent), transparent); top: 0; bottom: 0; left: 20px; }
+        
+        .timeline-item { position: relative; margin-bottom: 3.5rem; padding-left: 60px; }
+        .timeline-dot { 
+            position: absolute; left: 12px; top: 0; width: 18px; height: 18px; 
+            background: var(--bg-color); border: 3px solid var(--accent); border-radius: 50%; z-index: 2; 
+        }
+        
+        .exp-card { 
+            background: var(--card-bg); padding: 2rem; border-radius: 16px; 
+            border: 1px solid var(--border-color); backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+        .exp-card:hover { transform: translateX(10px); border-color: var(--accent); box-shadow: var(--glow); }
+        
+        .exp-role { font-size: 1.3rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 15px; }
+        .exp-company { color: var(--accent); font-weight: 600; margin-bottom: 0.5rem; display: block; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        .exp-date { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem; display: block; }
+        .exp-list { list-style: none; color: #d1d5db; }
+        .exp-list li { margin-bottom: 0.8rem; position: relative; padding-left: 20px; }
+        .exp-list li::before { content: '▹'; color: var(--accent); position: absolute; left: 0; }
+        
+        /* Elevvo Badge Styling */
+        .elevvo-badge-img { height: 40px; width: auto; transition: transform 0.3s; }
+        .elevvo-badge-img:hover { transform: scale(1.2); }
+
+        /* --- PROJECTS GRID --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2.5rem; }
+        
+        .card { 
+            background: linear-gradient(145deg, rgba(30,30,30,0.8), rgba(20,20,20,0.9));
+            border-radius: 16px; padding: 2.5rem; 
+            border: 1px solid var(--border-color); 
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            position: relative; overflow: hidden;
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--accent); box-shadow: 0 15px 30px rgba(0,0,0,0.5); }
+        
+        .card-type { font-size: 0.75rem; color: var(--accent); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1rem; display: block; }
+        .card h3 { font-size: 1.6rem; margin-bottom: 0.8rem; color: #fff; }
+        .card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 2rem; line-height: 1.7; }
+        
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: auto; }
+        .tech-badge { 
+            background: rgba(255,255,255,0.05); padding: 0.4rem 0.8rem; border-radius: 6px; 
+            font-size: 0.75rem; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.05); 
+        }
+
+        /* CV Badge on Project Cards */
+        .cv-badge { 
+            position: absolute; top: 20px; right: 20px; width: 50px; height: 50px; 
+            filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.3));
+        }
+
+        /* --- CERTIFICATES --- */
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        
+        .cert-card { 
+            background: #18181b; border-radius: 12px; overflow: hidden; 
+            border: 1px solid var(--border-color); transition: 0.4s; 
+        }
+        .cert-card:hover { transform: scale(1.03); border-color: var(--accent); box-shadow: var(--glow); }
+        
+        .cert-img-container { 
+            width: 100%; height: 220px; background: #000; 
+            display: flex; align-items: center; justify-content: center; 
+            border-bottom: 1px solid var(--border-color);
+        }
+        .cert-img-container img { width: 100%; height: 100%; object-fit: fill; opacity: 0.85; transition: 0.3s; }
+        .cert-card:hover .cert-img-container img { opacity: 1; }
+
+        .cert-info { padding: 1.5rem; text-align: center; }
+        .cert-title { font-weight: 700; color: #fff; display: block; margin-bottom: 0.5rem; }
+        .cert-issuer { font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- EDUCATION --- */
+        .edu-card { 
+            background: linear-gradient(to right, #1e293b, #0f172a); 
+            padding: 3rem; border-radius: 20px; border: 1px solid var(--border-color); 
+            max-width: 700px; margin: 0 auto 4rem auto; text-align: center; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        /* --- FOOTER --- */
+        footer { background: #0f1115; padding: 5rem 2rem; text-align: center; border-top: 1px solid var(--border-color); margin-top: 6rem; }
+        .contact-info { display: flex; flex-wrap: wrap; justify-content: center; gap: 3rem; margin-bottom: 2rem; }
+        .contact-item { display: flex; align-items: center; gap: 12px; color: var(--text-secondary); font-size: 1.2rem; }
+        .contact-item i { color: var(--accent); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { flex-direction: column-reverse; text-align: center; gap: 2rem; padding-top: 4rem;}
+            .hero-content { text-align: center; }
+            h1 { font-size: 2.8rem; }
+            .cta-buttons { justify-content: center; }
+            .social-links { margin-right: 0; justify-content: center; display: flex; gap: 1.5rem; }
+            nav { padding: 1rem; }
+            .nav-links { display: none; } 
+            .hero-image { width: 100%; max-width: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="animate-up">
+        <div class="logo">Bavly<span>.ai</span></div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Work</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header id="about">
+            <div class="hero-content animate-up delay-1">
+                <h1>Bavly Waleed</h1>
+                <div class="role">Computer Vision Engineer & Data Scientist</div>
+                
+                <p class="bio" style="max-width: 750px;">
+                    I am an innovative <strong>Computer Vision Engineer and Data Scientist</strong> dedicated to building intelligent systems that perceive and analyze the visual world. 
+                    <br><br>
+                    My expertise lies in designing <strong>advanced Deep Learning architectures</strong> and <strong>visual recognition systems</strong>—from automated medical diagnostics to real-time object detection for autonomous applications. I thrive on solving undefined technical challenges, transforming raw, complex data into clear, actionable insights through rigorous statistical modeling and algorithmic optimization.
+                    <br><br>
+                    I am eager to leverage my practical experience to drive technical innovation while continuously mastering the evolving frontiers of <strong>Artificial Intelligence and Machine Learning</strong>.
+                </p>
+                
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Contact Me</a>
+                    <a href="#projects" class="btn btn-secondary">View Portfolio</a>
+                </div>
+        
+                <div class="social-links">
+                    <a href="https://github.com/bavly7" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/bavly-waleed" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.kaggle.com/bavlywaleed" target="_blank"><i class="fab fa-kaggle"></i></a>
+                    <a href="mailto:bavly.waleed777@gmail.com"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+        <div class="hero-image-container animate-up delay-2">
+            <img src="images/profile.png" alt="Bavly Waleed" class="hero-image">
+        </div>
+    </header>
+
+    <div class="section-wrapper" id="experience">
+        <h2 class="section-title">Professional <span>Experience</span></h2>
+        <div class="timeline">
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="exp-card">
+                    <div class="exp-role">Computer Vision Intern</div>
+                    <span class="exp-company">National Telecommunication Institute (NTI)</span>
+                    <span class="exp-date">Aug 2025 – Sep 2025</span>
+                    <ul class="exp-list">
+                        <li>Implemented YOLO for real-time object detection and video tracking pipelines.</li>
+                        <li>Applied UNet and Mask R-CNN for medical image segmentation.</li>
+                        <li>Utilized transfer learning (ResNet, VGG, Vision Transformers) to enhance accuracy.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="exp-card">
+                    <div class="exp-role">
+                        Machine Learning Intern 
+                        <img src="images/Elevvo_Badge.png" alt="Outstanding Contributor" class="elevvo-badge-img" title="Outstanding Contributor Badge">
+                    </div>
+                    <span class="exp-company">Elevvo</span>
+                    <span class="exp-date">Aug 2025 – Sep 2025</span>
+                    <ul class="exp-list">
+                        <li><strong>Outstanding Contributor:</strong> Awarded specifically for exceptional performance.</li>
+                        <li>Built Forest Cover Type prediction models using Random Forest & XGBoost.</li>
+                        <li>Solved class imbalance problems in Loan Approval Prediction using SMOTE.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="exp-card">
+                    <div class="exp-role">Data Science Trainee</div>
+                    <span class="exp-company">Digital Egypt Pioneers Initiative (DEPI)</span>
+                    <span class="exp-date">Oct 2024 – May 2025</span>
+                    <ul class="exp-list">
+                        <li>Certified Data Scientist by the Ministry of Communications & IT.</li>
+                        <li>Mastered Python for data manipulation, visualization, and predictive analytics.</li>
+                    </ul>
+                </div>
+            </div>
+
+             <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="exp-card">
+                    <div class="exp-role">AI Trainee</div>
+                    <span class="exp-company">Orange Digital Center Egypt</span>
+                    <span class="exp-date">Nov 2024</span>
+                    <ul class="exp-list">
+                        <li>Completed intensive technical training on AI fundamentals (Final Grade: 98%).</li>
+                        <li>Mastered data preprocessing, feature encoding, and rigorous model testing.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="section-wrapper" id="projects">
+        <h2 class="section-title">Selected <span>Work</span></h2>
+        <div class="grid">
+            
+            <div class="card">
+                <img src="images/CV_Badge.png" alt="CV Badge" class="cv-badge">
+                <span class="card-type">Computer Vision</span>
+                <h3>🚗 Egyptian License Plate Recognition</h3>
+                <p>Dual-model YOLO11 pipeline tailored for Egyptian vehicles. Handles right-to-left Arabic alphanumeric recognition.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">YOLO11</span>
+                    <span class="tech-badge">Arabic OCR</span>
+                    <span class="tech-badge">OpenCV</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="images/CV_Badge.png" alt="CV Badge" class="cv-badge">
+                <span class="card-type">Medical AI</span>
+                <h3>🧠 Brain Tumor Detection</h3>
+                <p>Custom object detection locating tumors in MRI scans. Uses MobileNetV2 with custom regression heads.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">MobileNetV2</span>
+                    <span class="tech-badge">TensorFlow</span>
+                    <span class="tech-badge">Medical Imaging</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="images/CV_Badge.png" alt="CV Badge" class="cv-badge">
+                <span class="card-type">Web App</span>
+                <h3>🔍 Face Finder App</h3>
+                <p>Streamlit web application using YOLOv8 and Siamese Networks (Triplet Loss) to find people in image databases.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">YOLOv8</span>
+                    <span class="tech-badge">Siamese Networks</span>
+                    <span class="tech-badge">Streamlit</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="images/CV_Badge.png" alt="CV Badge" class="cv-badge">
+                <span class="card-type">Segmentation</span>
+                <h3>🖼️ Semantic Segmentation (U-Net)</h3>
+                <p>Pixel-level classification on the Pascal VOC dataset using a hybrid U-Net architecture with MobileNetV2.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">U-Net</span>
+                    <span class="tech-badge">MobileNetV2</span>
+                    <span class="tech-badge">tf.data</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="images/CV_Badge.png" alt="CV Badge" class="cv-badge">
+                <span class="card-type">Classification</span>
+                <h3>🚦 Traffic Sign Recognition</h3>
+                <p>Comparative analysis of a custom CNN versus MobileNet on the GTSRB dataset for autonomous driving.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">CNN</span>
+                    <span class="tech-badge">Keras</span>
+                    <span class="tech-badge">MobileNet</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-type">Recommender System</span>
+                <h3>🎬 Movie Recommendation Engine</h3>
+                <p>Implemented User-based, Item-based, and Matrix Factorization (SVD) filtering on the MovieLens 100k dataset.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">SVD</span>
+                    <span class="tech-badge">Collaborative Filtering</span>
+                    <span class="tech-badge">Pandas</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-type">Predictive Modeling</span>
+                <h3>🌲 Forest Cover Prediction</h3>
+                <p>Optimized Random Forest and XGBoost models. Achieved 94% accuracy with hyperparameter tuning (GridSearchCV).</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">Random Forest</span>
+                    <span class="tech-badge">XGBoost</span>
+                    <span class="tech-badge">GridSearchCV</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-type">FinTech</span>
+                <h3>💳 Loan Approval Prediction</h3>
+                <p>Solved a class-imbalance problem in financial data using SMOTE and Logistic Regression to predict loan eligibility.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">SMOTE</span>
+                    <span class="tech-badge">Logistic Regression</span>
+                    <span class="tech-badge">Scikit-Learn</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-type">Analytics</span>
+                <h3>🛍️ Mall Customer Segmentation</h3>
+                <p>Clustering analysis using K-Means and DBSCAN to identify distinct customer spending behaviors.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">K-Means</span>
+                    <span class="tech-badge">DBSCAN</span>
+                    <span class="tech-badge">Clustering</span>
+                </div>
+            </div>
+             <div class="card">
+                <span class="card-type">Healthcare AI</span>
+                <h3>🩺 Diabetes Risk Prediction</h3>
+                <p>Developed a diagnostic classification model to predict early-stage diabetes risk based on key health indicators.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge">Classification</span>
+                    <span class="tech-badge">Scikit-Learn</span>
+                    <span class="tech-badge">Healthcare</span>
+                </div>
+            </div>
+
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="https://github.com/bavly7" class="btn btn-secondary">View More on GitHub</a>
+        </div>
+    </div>
+
+    <div class="section-wrapper" id="education">
+        <h2 class="section-title">Education & <span>Credentials</span></h2>
+        
+        <div class="edu-card">
+            <h3 style="font-size: 1.8rem; color: #fff; margin-bottom: 0.5rem;">🎓 Bachelor's Degree</h3>
+            <p style="color: var(--accent); font-weight: 700; font-size: 1.2rem;">Suez University</p>
+            <p style="color: var(--text-secondary);">Expected Graduation: 2026</p>
+            <p style="margin-top: 1.5rem; color: #cbd5e1;">Major: Computer Science, Artificial Intelligence, and Data Science.</p>
+        </div>
+
+        <h3 style="text-align: center; margin-bottom: 2rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem;">Verified Certifications</h3>
+        
+        <div class="cert-grid">
+            
+            <div class="cert-card">
+                <div class="cert-img-container">
+                    <img src="images/CIB.png" alt="CIB Certificate">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-title">Summer Program</span>
+                    <span class="cert-issuer">CIB Bank</span>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-img-container">
+                    <img src="images/NTI.png" alt="NTI Certificate">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-title">Computer Vision</span>
+                    <span class="cert-issuer">NTI & ITIDA</span>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-img-container">
+                    <img src="images/DEPI.png" alt="DEPI Certificate">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-title">Data Scientist</span>
+                    <span class="cert-issuer">Ministry of CIT (Egypt)</span>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-img-container">
+                    <img src="images/Elevvo.png" alt="Elevvo Certificate">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-title">Machine Learning</span>
+                    <span class="cert-issuer">Elevvo</span>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-img-container">
+                    <img src="images/Nivi.png" alt="NVIDIA Certificate">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-title">Deep Learning</span>
+                    <span class="cert-issuer">NVIDIA</span>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-img-container">
+                    <img src="images/DataCamp.png" alt="DataCamp Certificate">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-title">Associate Data Scientist</span>
+                    <span class="cert-issuer">DataCamp</span>
+                </div>
+            </div>
+
+             <div class="cert-card">
+                <div class="cert-img-container">
+                    <img src="images/Orange.png" alt="Orange Certificate">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-title">AI Trainee</span>
+                    <span class="cert-issuer">Orange Digital Center</span>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-img-container">
+                    <img src="images/SprintsAI.png" alt="Sprints Certificate">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-title">AI & ML Foundations</span>
+                    <span class="cert-issuer">Sprints</span>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-img-container">
+                    <img src="images/Mahara.png" alt="Mahara Certificate">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-title">Computer Vision Apps</span>
+                    <span class="cert-issuer">ITI Mahara-Tech</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 4rem;">
+            <p style="margin-bottom: 1rem; color: var(--text-secondary);">And many more.</p>
+            <a href="https://drive.google.com/drive/folders/1zoMYJFKw7vnj52zSe4fk4S8OAv2jXqGk?usp=sharing" target="_blank" class="btn btn-secondary">
+                <i class="fab fa-google-drive"></i> View All Certifications
+            </a>
+        </div>
+
+    </div>
+
+    <footer id="contact">
+        <h2 style="color: #fff; margin-bottom: 2rem;">Let's Connect</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i> bavly.waleed777@gmail.com
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i> +20 1200020385
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-linkedin"></i> linkedin.com/in/bavly-waleed
+            </div>
+        </div>
+        <p style="margin-top: 3rem; color: #52525b; font-size: 0.9rem;">&copy; 2026 Bavly Waleed. Engineered in Egypt.</p>
+    </footer>
+
+</body>
+</html>
